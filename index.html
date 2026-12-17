@@ -331,46 +331,48 @@ const UNIT_SHORT = {"lb":"lb", "+lb":"added lb", "in":"height", "":"reps only"};
 const WEEK_LABELS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
 // [name, sets, reps, type, unit, note]   unit: lb | +lb (added to bodyweight) | in (box height) | null (reps only)
 const RAW = [
- {id:"push", name:"Push", c:"red", focus:"Upper chest and side delts", ex:[
+ {id:"push", name:"Push", c:"red", focus:"Upper chest, side delts, triceps", ex:[
   ["Incline barbell or Smith press",4,"6–8","c","lb"],
   ["Seated dumbbell shoulder press",3,"8–10","c","lb"],
-  ["Low-to-high cable fly",3,"12–15","a","lb"],
+  ["Incline dumbbell fly",2,"10–15","a","lb","Deep stretch at the bottom, stop short of the top"],
   ["Cable lateral raise",4,"12–15","a","lb"],
   ["Overhead cable triceps extension",3,"10–12","a","lb"],
-  ["Triceps pushdown",2,"10–12","a","lb"],
-  ["Bench press",4,"8–12","a","lb"]]},
- {id:"pull", name:"Pull", c:"blue", focus:"Lat width and rear delts", ex:[
+  ["Triceps pushdown",3,"10–15","a","lb","Last set: drop the weight and go again"]]},
+ {id:"pull", name:"Pull", c:"blue", focus:"Lat width, rear delts, biceps", ex:[
   ["Weighted pull-ups",4,"6–8","c","+lb","Slightly wide grip"],
   ["Single-arm cable pulldown",3,"10–12 / arm","a","lb"],
   ["Chest-supported row",3,"8–10","c","lb"],
-  ["Straight-arm pulldown",3,"12–15","a","lb"],
   ["Reverse pec deck",3,"15–20","a","lb"],
   ["Dumbbell lateral raise",3,"15–20","a","lb","Finisher"],
-  ["Incline dumbbell curl",3,"10–12","a","lb"]]},
+  ["Incline dumbbell curl",3,"8–12","a","lb"],
+  ["Bayesian cable curl",3,"10–15","a","lb","Face away from the cable, arm behind you"]]},
  {id:"arms", name:"Arms & Abs", c:"black", focus:"Biceps, triceps, then abs", ex:[
   ["Close-grip bench press",3,"6–10","c","lb","Shoulder-width grip, elbows tucked"],
   ["Preacher curl",3,"8–12","a","lb","Superset with the next exercise"],
   ["Overhead dumbbell triceps extension",3,"10–15","a","lb","Deep stretch at the bottom"],
-  ["Hammer curl",3,"10–15","a","lb","Builds arm thickness"],
+  ["Hammer curl",3,"10–15","a","lb","Superset with the next exercise"],
+  ["Triceps pushdown",2,"12–20","a","lb"],
   ["Hanging leg raise",3,"Failure","a",null],
   ["Weighted crunch",3,"Failure","a","lb"],
   ["Machine crunches",3,"Failure","a","lb"],
   ["Knee-assisted ab roller",3,"8–12","a",null]]},
- {id:"upper", name:"Upper", c:"green", focus:"V-taper strength", ex:[
+ {id:"upper", name:"Upper", c:"green", focus:"V-taper and arms", ex:[
   ["Incline dumbbell press",4,"6–8","c","lb"],
   ["Wide-grip lat pulldown",4,"6–8","c","lb"],
   ["Wide-grip cable row",3,"8–10","c","lb","Elbows flared"],
   ["Dips",3,"8–12","c","+lb","Lean forward"],
   ["Dumbbell lateral raise",4,"12–20","a","lb","Drop set on the last set"],
   ["Rear delt cable fly",3,"15","a","lb"],
-  ["EZ-bar curl",3,"10–12","a","lb","Superset with skull crushers"],
-  ["Skull crusher",3,"10–12","a","lb","Superset with EZ-bar curls"]]},
- {id:"lower", name:"Lower", c:"white", focus:"Aesthetic legs", ex:[
+  ["EZ-bar curl",3,"8–12","a","lb","Superset with skull crushers"],
+  ["Skull crusher",3,"8–12","a","lb","Superset with EZ-bar curls"]]},
+ {id:"lower", name:"Lower", c:"white", focus:"Aesthetic legs, then abs", ex:[
   ["Back squat",3,"6–8","c","lb"],
   ["Romanian deadlift",3,"8–10","c","lb"],
-  ["Lying leg curl",3,"10–15","a","lb","Or seated leg curl"],
+  ["Seated leg curl",3,"10–15","a","lb","Lean forward to stretch the hamstrings"],
   ["Leg extension",3,"12–15","a","lb"],
-  ["Seated calf raise",4,"12–15","a","lb"]]}
+  ["Seated calf raise",4,"12–15","a","lb"],
+  ["Hanging leg raise",3,"Failure","a",null],
+  ["Cable crunch",3,"10–15","a","lb"]]}
 ];
 // Day ids from older versions, so workouts logged under them keep their name and colour.
 const LEGACY = Object.assign({legs:{name:"Legs", c:"yellow"}}, Object.fromEntries(RAW.map(d => [d.id, {name:d.name, c:d.c}])));
