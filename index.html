@@ -337,7 +337,8 @@ const RAW = [
   ["Low-to-high cable fly",3,"12–15","a","lb"],
   ["Cable lateral raise",4,"12–15","a","lb"],
   ["Overhead cable triceps extension",3,"10–12","a","lb"],
-  ["Triceps pushdown",2,"10–12","a","lb"]]},
+  ["Triceps pushdown",2,"10–12","a","lb"],
+  ["Bench press",4,"8–12","a","lb"]]},
  {id:"pull", name:"Pull", c:"blue", focus:"Lat width and rear delts", ex:[
   ["Weighted pull-ups",4,"6–8","c","+lb","Slightly wide grip"],
   ["Single-arm cable pulldown",3,"10–12 / arm","a","lb"],
@@ -346,15 +347,15 @@ const RAW = [
   ["Reverse pec deck",3,"15–20","a","lb"],
   ["Dumbbell lateral raise",3,"15–20","a","lb","Finisher"],
   ["Incline dumbbell curl",3,"10–12","a","lb"]]},
- {id:"legs", name:"Legs", c:"yellow", focus:"Vertical jump and strength", ex:[
-  ["Pogo hops",3,"15","p",null,"Stiff ankles, quick ground contact"],
-  ["Box jump",4,"3","p","in","Log box height. Step down, full reset each rep"],
-  ["Approach jumps",3,"3","p",null,"1–3 step run-up, max height"],
-  ["Back squat",4,"4–6","c","lb"],
-  ["Romanian deadlift",3,"6–8","c","lb"],
-  ["Bulgarian split squat",3,"8 / leg","c","lb"],
-  ["Nordic curl",3,"4–6","a","+lb","Or lying leg curl"],
-  ["Heavy standing calf raise",4,"8–12","a","lb"]]},
+ {id:"arms", name:"Arms & Abs", c:"black", focus:"Biceps, triceps, then abs", ex:[
+  ["Close-grip bench press",3,"6–10","c","lb","Shoulder-width grip, elbows tucked"],
+  ["Preacher curl",3,"8–12","a","lb","Superset with the next exercise"],
+  ["Overhead dumbbell triceps extension",3,"10–15","a","lb","Deep stretch at the bottom"],
+  ["Hammer curl",3,"10–15","a","lb","Builds arm thickness"],
+  ["Hanging leg raise",3,"Failure","a",null],
+  ["Weighted crunch",3,"Failure","a","lb"],
+  ["Machine crunches",3,"Failure","a","lb"],
+  ["Knee-assisted ab roller",3,"8–12","a",null]]},
  {id:"upper", name:"Upper", c:"green", focus:"V-taper strength", ex:[
   ["Incline dumbbell press",4,"6–8","c","lb"],
   ["Wide-grip lat pulldown",4,"6–8","c","lb"],
@@ -364,21 +365,19 @@ const RAW = [
   ["Rear delt cable fly",3,"15","a","lb"],
   ["EZ-bar curl",3,"10–12","a","lb","Superset with skull crushers"],
   ["Skull crusher",3,"10–12","a","lb","Superset with EZ-bar curls"]]},
- {id:"lower", name:"Lower", c:"white", focus:"Reactive power and strength", ex:[
-  ["Depth jump",4,"3","p","in","Log box height. Start at 12–18 in"],
-  ["Trap bar jump",3,"3","p","lb","Light, about 20–30% of bodyweight"],
-  ["Single-leg bounds",3,"4 / leg","p",null],
-  ["Trap bar deadlift",3,"3–5","c","lb"],
-  ["Hip thrust",3,"6–8","c","lb"],
+ {id:"lower", name:"Lower", c:"white", focus:"Aesthetic legs", ex:[
+  ["Back squat",3,"6–8","c","lb"],
+  ["Romanian deadlift",3,"8–10","c","lb"],
+  ["Lying leg curl",3,"10–15","a","lb","Or seated leg curl"],
   ["Leg extension",3,"12–15","a","lb"],
-  ["Seated calf raise",3,"12–15","a","lb"],
-  ["Hanging leg raise",3,"10–15","a",null]]}
+  ["Seated calf raise",4,"12–15","a","lb"]]}
 ];
-const LEGACY = Object.fromEntries(RAW.map(d => [d.id, {name:d.name, c:d.c}]));
+// Day ids from older versions, so workouts logged under them keep their name and colour.
+const LEGACY = Object.assign({legs:{name:"Legs", c:"yellow"}}, Object.fromEntries(RAW.map(d => [d.id, {name:d.name, c:d.c}])));
 function defaultRoutine(){
   return normalizeRoutine({days:RAW.map(d => ({id:d.id, name:d.name, focus:d.focus, c:d.c,
     ex:d.ex.map(([name,s,r,t,u,note]) => ({name, s, r, t, u:u || null, note:note || ""}))})),
-    week:["push","pull","legs",null,"upper","lower",null], updatedAt:0});
+    week:["push","pull","arms",null,"upper","lower",null], updatedAt:0});
 }
 const cleanReps = r => String(r || "").trim().replace(/(\d)\s*-\s*(\d)/g, "$1–$2").slice(0, 20);
 function normalizeRoutine(r){
@@ -753,8 +752,8 @@ function routineHTML(){
       <div class="r-list">${days}</div>
       ${R.days.length < 12 ? `<button class="add-ex" type="button" data-act="addday">+ Add a day</button>` : ""}</section>
     <section class="card"><h2>Weekly schedule</h2><p>Fills the week strip on Train. Before you've logged anything, it also picks the suggested day.</p><div class="wk-rows">${week}</div></section>
-    <section class="card"><h2>Start over</h2><p>Put back the original Push, Pull, Legs, Upper, Lower split. Your logged workouts aren't touched.</p>
-      <div class="btn-row"><button class="btn" type="button" data-act="resetroutine">Reset to original split</button></div></section>
+    <section class="card"><h2>Start over</h2><p>Put back the default Push, Pull, Arms & Abs, Upper, Lower split. Your logged workouts aren't touched.</p>
+      <div class="btn-row"><button class="btn" type="button" data-act="resetroutine">Reset to default split</button></div></section>
   </div>`;
 }
 function exSummary(e){
@@ -1091,7 +1090,7 @@ document.addEventListener("click", ev => {
       }});
   }
   else if (act === "resetroutine") {
-    sheet({title:"Reset your routine?", body:"Your days, exercises and weekly schedule go back to the original Push, Pull, Legs, Upper, Lower split. Logged workouts aren't touched.", confirm:"Reset routine", danger:true, cancel:"Keep my routine",
+    sheet({title:"Reset your routine?", body:"Your days, exercises and weekly schedule go back to the default Push, Pull, Arms & Abs, Upper, Lower split. Logged workouts aren't touched.", confirm:"Reset routine", danger:true, cancel:"Keep my routine",
       onConfirm(){ R = defaultRoutine(); persistRoutine(); render(); toast("Routine reset"); }});
   }
   /* backup */
